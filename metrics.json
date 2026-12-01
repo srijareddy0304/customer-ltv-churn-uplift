@@ -1,0 +1,69 @@
+{
+  "config": {
+    "n_customers": 60000,
+    "target_fraction": 0.3,
+    "cost_per_offer": 1.5,
+    "best_churn_model": "xgboost"
+  },
+  "ab_test": {
+    "n_treated": 8972,
+    "n_control": 9028,
+    "rate_treated": 0.8977931341952742,
+    "rate_control": 0.8774922463447054,
+    "abs_lift": 0.020300887850568827,
+    "rel_lift": 0.02313511935305925,
+    "z": 4.311676146957569,
+    "p_value": 1.6202162485656757e-05
+  },
+  "churn_models": {
+    "xgboost": {
+      "roc_auc": 0.7794618475130664,
+      "pr_auc": 0.9608498930946544
+    },
+    "random_forest": {
+      "roc_auc": 0.7775896709651612,
+      "pr_auc": 0.9602550902117155
+    }
+  },
+  "ltv_model": {
+    "rmse": 91.11895102918326,
+    "mae": 60.201996759514735,
+    "r2": 0.46984334417921136
+  },
+  "uplift_model": {
+    "auuc_model": 100.57791344924793,
+    "auuc_propensity_baseline": 34.46443906357069
+  },
+  "policy": {
+    "treat_all": {
+      "customers_contacted": 18000,
+      "offer_spend": 27000.0,
+      "incremental_repurchase_rate": 0.020300887850568827,
+      "incremental_repurchases": 365.41598131023886,
+      "incremental_revenue_per_customer": -1.5883617535260868,
+      "net_value": -55590.51156346956
+    },
+    "random_targeting": {
+      "customers_contacted": 5400,
+      "offer_spend": 8100.0,
+      "incremental_repurchase_rate": 0.0326537344773864,
+      "incremental_repurchases": 176.33016617788655,
+      "incremental_revenue_per_customer": 4.712641157614797,
+      "net_value": 17348.262251119904
+    },
+    "uplift_targeting": {
+      "customers_contacted": 5400,
+      "offer_spend": 8100.0,
+      "incremental_repurchase_rate": 0.06863378251510699,
+      "incremental_repurchases": 370.6224255815777,
+      "incremental_revenue_per_customer": 1.165901278958188,
+      "net_value": -1804.1330936257855
+    },
+    "summary": {
+      "spend_reduction_vs_treat_all": 0.7,
+      "share_of_incremental_repurchases_kept": 1.014247992801712,
+      "net_value_gain_vs_treat_all": 53786.378469843774,
+      "uplift_vs_random_targeting": 0.03598004803772059
+    }
+  }
+}

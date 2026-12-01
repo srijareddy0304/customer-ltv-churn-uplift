@@ -1,0 +1,18 @@
+{
+  "Comment": "TEMPLATE - weekly batch: Glue feature ETL, then SageMaker pipeline. Replace placeholders.",
+  "StartAt": "FeatureETL",
+  "States": {
+    "FeatureETL": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
+      "Parameters": { "JobName": "clv-feature-etl" },
+      "Next": "RunSageMakerPipeline"
+    },
+    "RunSageMakerPipeline": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sagemaker:startPipelineExecution.sync",
+      "Parameters": { "PipelineName": "clv-churn-uplift" },
+      "End": true
+    }
+  }
+}
